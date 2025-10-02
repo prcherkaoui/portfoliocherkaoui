@@ -628,7 +628,7 @@
                         <div class="mt-4 space-y-1 text-xs text-gray-500">
                             <div class="flex items-center justify-center">
                                 <i class="fas fa-map-marker-alt mr-1"></i>
-                                <span>Maroc</span>
+                                <span>Maroc - Rabat</span>
                             </div>
                             <div class="flex items-center justify-center">
                                 <i class="fas fa-users mr-1"></i>
@@ -884,7 +884,7 @@
                             <div class="grid md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-gray-700 font-medium mb-2">Téléphone</label>
-                                    <input type="tel" name="telephone" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" placeholder="+212 6XX XXX XXX">
+                                    <input type="tel" name="telephone" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" placeholder="+212 660 83 72 85">
                                 </div>
                                 <div>
                                     <label class="block text-gray-700 font-medium mb-2">Ville</label>
@@ -1058,7 +1058,7 @@
                         </div>
                         <div class="flex items-center">
                             <i class="fas fa-phone text-blue-600 mr-4 text-xl"></i>
-                            <span class="text-gray-600">+212 6XX XXX XXX</span>
+                            <span class="text-gray-600">+212 660 83 72 85</span>
                         </div>
                         <div class="flex items-center">
                             <i class="fab fa-whatsapp text-green-500 mr-4 text-xl"></i>
@@ -1068,7 +1068,7 @@
                         </div>
                         <div class="flex items-center">
                             <i class="fas fa-map-marker-alt text-blue-600 mr-4 text-xl"></i>
-                            <span class="text-gray-600">Maroc</span>
+                            <span class="text-gray-600">Maroc - Rabat</span>
                         </div>
                         <div class="flex items-center">
                             <i class="fas fa-clock text-blue-600 mr-4 text-xl"></i>
@@ -1129,10 +1129,7 @@
                             <textarea rows="4" name="message" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" required placeholder="Décrivez vos besoins et objectifs..."></textarea>
                         </div>
                         <div class="grid grid-cols-2 gap-4 animate-slide-in" data-delay="600">
-                            <button type="submit" class="morph-button bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 flex items-center justify-center">
-                                <i class="fas fa-paper-plane mr-2"></i>
-                                Envoyer Email
-                            </button>
+                        
                             <button type="button" onclick="sendViaWhatsApp()" class="morph-button bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition duration-300 flex items-center justify-center">
                                 <i class="fab fa-whatsapp mr-2"></i>
                                 WhatsApp
@@ -1243,7 +1240,7 @@
 
         // WhatsApp Business API Integration
         function openWhatsApp() {
-            const phoneNumber = "212600000000"; // Remplacez par le vrai numéro
+            const phoneNumber = "+212660837285"; // Remplacez par le vrai numéro
             const message = encodeURIComponent("Bonjour Prof. Cherkaoui, je souhaiterais avoir des informations sur vos cours.");
             const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
             window.open(whatsappURL, '_blank');
@@ -1312,7 +1309,7 @@
                                   `*Type de formation:* ${formationType}\n` +
                                   `*Message:*\n${message}`;
             
-            const phoneNumber = "212600000000"; // Remplacez par le vrai numéro
+            const phoneNumber = "+212660837285"; // Remplacez par le vrai numéro
             const encodedMessage = encodeURIComponent(whatsappMessage);
             const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
             
@@ -1420,8 +1417,8 @@
                                   `• Niveau: ${document.querySelector(`select[name="niveau"] option[value="${data.niveau}"]`).textContent}\n\n` +
                                   `💰 *${estimatedPrice}*\n\n` +
                                   `🎯 *Objectifs:*\n${data.objectifs || 'Non spécifiés'}`;
-            
-            const phoneNumber = "212600000000"; // Remplacez par le vrai numéro
+
+            const phoneNumber = "+212660837285"; // Remplacez par le vrai numéro
             const encodedMessage = encodeURIComponent(whatsappMessage);
             const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
             
