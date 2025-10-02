@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prof. Cherkaoui - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            line-height: 1.6;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        /* Navigation Animations */
+        .nav-container {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .nav-brand::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-brand:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: #e5e5e5;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::before,
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .nav-link.active {
+            color: #ffd700;
+        }
+        
+        .nav-link.active::before {
+            width: 80%;
+        }
+        
+        /* Menu Mobile Animation */
+        .mobile-menu-btn {
+            position: relative;
+            width: 30px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .mobile-menu-btn span {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #e5e5e5;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-btn span:nth-child(1) { top: 0; }
+        .mobile-menu-btn span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+        .mobile-menu-btn span:nth-child(3) { bottom: 0; }
+        
+        .mobile-menu-btn.active span:nth-child(1) {
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+        }
+        
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .mobile-menu-btn.active span:nth-child(3) {
+            bottom: 50%;
+            transform: translateY(50%) rotate(-45deg);
+        }
+        
+        .card-hover {
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+        
+        .typing-animation {
+            border-right: 3px solid #ffd700;
+            animation: blink 1.2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #ffd700; }
+        }
+        
+        .skill-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffed4e, #ffa500);
+            border-radius: 5px;
+            transition: width 2s ease-in-out;
+            position: relative;
+        }
+        
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Animations personnalisées */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes bounceSlowly {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        @keyframes pulseSlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 5px rgba(147, 51, 234, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(147, 51, 234, 0.8), 0 0 30px rgba(147, 51, 234, 0.6); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        @keyframes shield {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(2deg); }
+            75% { transform: scale(1.1) rotate(-2deg); }
+        }
+        
+        @keyframes morphInput {
+            0% { border-radius: 8px; }
+            50% { border-radius: 20px; }
+            100% { border-radius: 8px; }
+        }
+        
+        @keyframes morphButton {
+            0% { border-radius: 8px; transform: scale(1); }
+            50% { border-radius: 25px; transform: scale(1.02); }
+            100% { border-radius: 8px; transform: scale(1); }
+        }
+        
+        /* Classes d'animation */
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .animate-slide-in {
+            animation: slideIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .animate-bounce-slow {
+            animation: bounceSlowly 3s ease-in-out infinite;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulseSlow 2s ease-in-out infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .animate-rotate {
+            animation: rotate 3s ease-in-out infinite;
+        }
+        
+        .animate-shield {
+            animation: shield 2s ease-in-out infinite;
+        }
+        
+        /* Morphing pour les champs de formulaire */
+        .morph-input {
+            transition: all 0.3s ease;
+            animation: morphInput 4s ease-in-out infinite;
+        }
+        
+        .morph-input:focus {
+            border-radius: 20px !important;
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .morph-button {
+            transition: all 0.3s ease;
+            animation: morphButton 3s ease-in-out infinite;
+        }
+        
+        .morph-button:hover {
+            transform: scale(1.05) !important;
+            border-radius: 25px !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Effets de badge */
+        .badge {
+            transition: all 0.3s ease;
+        }
+        
+        .badge:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Conteneur d'icône avec effet */
+        .icon-container {
+            transition: all 0.3s ease;
+        }
+        
+        .course-card:hover .icon-container {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* Effet de parallaxe léger */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Animation d'apparition progressive */
+        .stagger-animation {
+            animation-delay: var(--delay, 0s);
+        }
+    </style>
+</head>
+<body class="bg-black">
+    <!-- Navigation -->
+    <nav class="nav-container fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <div class="nav-brand">Prof. Cherkaoui</div>
+                <div class="hidden md:flex space-x-2">
+                    <a href="#accueil" class="nav-link">Accueil</a>
+                    <a href="#apropos" class="nav-link">À propos</a>
+                    <a href="#competences" class="nav-link">Compétences</a>
+                    <a href="#cours" class="nav-link">Cours</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <button id="menu-toggle" class="md:hidden mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden nav-container border-t border-gray-700 hidden">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#accueil" class="block py-3 text-gray-300 hover:text-yellow-400 transition-colors">Accueil</a>
+                <a href="#apropos" class="block py-3 text-gray-300 hover:text-yellow-400 transition-colors">À propos</a>
+                <a href="#competences" class="block py-3 text-gray-300 hover:text-yellow-400 transition-colors">Compétences</a>
+                <a href="#cours" class="block py-3 text-gray-300 hover:text-yellow-400 transition-colors">Cours</a>
+                <a href="#contact" class="block py-3 text-gray-300 hover:text-yellow-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="gradient-bg min-h-screen flex items-center pt-16 relative">
+        <div class="max-w-7xl mx-auto px-6 text-center text-white relative z-10">
+            <div class="mb-8">
+                <h1 class="font-display text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-500 bg-clip-text text-transparent">
+                    Prof. Cherkaoui
+                </h1>
+                <p class="text-2xl md:text-3xl mb-8 font-light">
+                    <span id="typing-text" class="typing-animation font-display">Professeur en Informatique & Communication Anglais</span>
+                </p>
+                <p class="text-xl mb-12 max-w-3xl mx-auto text-gray-300 leading-relaxed">
+                    Expert passionné par l'enseignement des technologies de pointe et la communication professionnelle en anglais. 
+                    Je forme l'élite de demain aux compétences numériques stratégiques.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button onclick="scrollToSection('apropos')" class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-gray-900 px-10 py-4 rounded-full font-bold text-lg hover:from-yellow-300 hover:to-yellow-500 transition-all duration-300 transform hover:scale-105 shadow-xl">
+                        <i class="fas fa-user-graduate mr-2"></i>
+                        Découvrir mon Expertise
+                    </button>
+                    <button onclick="scrollToSection('contact')" class="border-2 border-yellow-400 text-yellow-400 px-10 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 hover:text-gray-900 transition-all duration-300 transform hover:scale-105">
+                        <i class="fas fa-envelope mr-2"></i>
+                        Me Contacter
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-20 left-10 w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+            <div class="absolute top-40 right-20 w-3 h-3 bg-yellow-300 rounded-full animate-bounce"></div>
+            <div class="absolute bottom-40 left-20 w-1 h-1 bg-yellow-500 rounded-full animate-ping"></div>
+            <div class="absolute bottom-20 right-10 w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="apropos" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold text-white mb-6">À propos de moi</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-yellow-400 to-yellow-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-700 rounded-2xl p-10 text-center card-hover border border-gray-600">
+                        <div class="w-24 h-24 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-user-graduate text-3xl text-gray-900"></i>
+                        </div>
+                        <h3 class="font-display text-3xl font-bold text-white mb-4">Éducateur d'Excellence</h3>
+                        <p class="text-gray-300 text-lg">Formateur certifié avec une approche pédagogique moderne et personnalisée</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-display text-3xl font-bold text-white mb-8">Mon Parcours Professionnel</h3>
+                    <p class="text-gray-300 mb-8 leading-relaxed text-lg">
+                        Fort de plusieurs années d'expérience dans l'enseignement supérieur, je me spécialise dans l'intersection stratégique 
+                        entre les technologies informatiques de pointe et la communication professionnelle en anglais. Ma mission : 
+                        transformer les étudiants en leaders numériques de demain.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-check text-gray-900 text-lg"></i>
+                            </div>
+                            <span class="text-gray-200 text-lg font-medium">Expert en Technologies Émergentes</span>
+                        </div>
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-check text-gray-900 text-lg"></i>
+                            </div>
+                            <span class="text-gray-200 text-lg font-medium">Spécialiste Communication Anglais Business</span>
+                        </div>
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-check text-gray-900 text-lg"></i>
+                            </div>
+                            <span class="text-gray-200 text-lg font-medium">Pédagogie Innovante & Interactive</span>
+                        </div>
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-check text-gray-900 text-lg"></i>
+                            </div>
+                            <span class="text-gray-200 text-lg font-medium">Veille Technologique Permanente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compétences -->
+    <section id="competences" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold text-white mb-6">Mes Compétences</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-yellow-400 to-yellow-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Compétences Informatiques -->
+                <div class="bg-gradient-to-br from-gray-800 to-gray-700 rounded-2xl p-8 card-hover border border-gray-600">
+                    <h3 class="font-display text-3xl font-bold text-white mb-8 flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-laptop-code text-gray-900 text-xl"></i>
+                        </div>
+                        Informatique
+                    </h3>
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold text-gray-200 text-lg">Programmation (Python, Java, JavaScript)</span>
+                                <span class="text-yellow-400 font-bold text-lg">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold text-gray-200 text-lg">Développement Web (HTML, CSS, JS)</span>
+                                <span class="text-yellow-400 font-bold text-lg">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold text-gray-200 text-lg">Bases de données (SQL, MongoDB)</span>
+                                <span class="text-yellow-400 font-bold text-lg">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold text-gray-200 text-lg">Réseaux et Sécurité</span>
+                                <span class="text-yellow-400 font-bold text-lg">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="80"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compétences Communication Anglais -->
+                <div class="bg-gradient-to-br from-gray-800 to-gray-700 rounded-2xl p-8 card-hover border border-gray-600">
+                    <h3 class="font-display text-3xl font-bold text-white mb-8 flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-comments text-gray-900 text-xl"></i>
+                        </div>
+                        Communication Anglais
+                    </h3>
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold text-gray-200 text-lg">Anglais Technique (IT)</span>
+                                <span class="text-yellow-400 font-bold text-lg">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold text-gray-200 text-lg">Présentation et Public Speaking</span>
+                                <span class="text-yellow-400 font-bold text-lg">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold text-gray-200 text-lg">Rédaction Professionnelle</span>
+                                <span class="text-yellow-400 font-bold text-lg">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-semibold text-gray-200 text-lg">Communication Interculturelle</span>
+                                <span class="text-yellow-400 font-bold text-lg">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cours -->
+    <section id="cours" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold text-white mb-6">Mes Cours</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-yellow-400 to-yellow-600 mx-auto"></div>
+            </div>
+            
+            <!-- Types de Formation -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold text-gray-800 text-center mb-12">Types de Formation Disponibles</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Présentiel -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6 text-center card-hover">
+                        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chalkboard-teacher text-2xl text-white"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">Présentiel</h4>
+                        <p class="text-gray-600 text-sm">Formation en face-à-face dans nos locaux équipés</p>
+                        <div class="mt-4 space-y-1 text-xs text-gray-500">
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                <span>Maroc</span>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-users mr-1"></i>
+                                <span>Interaction directe</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- À Distance -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6 text-center card-hover">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-video text-2xl text-white"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">À Distance</h4>
+                        <p class="text-gray-600 text-sm">Cours en ligne via Zoom, Teams ou Google Meet</p>
+                        <div class="mt-4 space-y-1 text-xs text-gray-500">
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-globe mr-1"></i>
+                                <span>Partout dans le monde</span>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-clock mr-1"></i>
+                                <span>Horaires flexibles</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- En Groupe -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 text-center card-hover">
+                        <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-2xl text-white"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">En Groupe</h4>
+                        <p class="text-gray-600 text-sm">Sessions collaboratives de 3 à 8 participants</p>
+                        <div class="mt-4 space-y-1 text-xs text-gray-500">
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-handshake mr-1"></i>
+                                <span>Apprentissage collaboratif</span>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-euro-sign mr-1"></i>
+                                <span>Tarif avantageux</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Individuel -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-6 text-center card-hover">
+                        <div class="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-2xl text-white"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">Individuel</h4>
+                        <p class="text-gray-600 text-sm">Cours personnalisés selon vos besoins spécifiques</p>
+                        <div class="mt-4 space-y-1 text-xs text-gray-500">
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-target mr-1"></i>
+                                <span>100% personnalisé</span>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-rocket mr-1"></i>
+                                <span>Progression rapide</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matières Enseignées -->
+            <div>
+                <h3 class="text-3xl font-bold text-gray-800 text-center mb-12 animate-fade-in">Matières Enseignées</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Cours Programmation -->
+                    <div class="course-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 card-hover animate-slide-up" data-delay="0">
+                        <div class="text-center mb-4">
+                            <div class="icon-container mb-3">
+                                <i class="fas fa-code text-4xl text-blue-600 animate-bounce-slow"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Programmation</h3>
+                        </div>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center animate-slide-in" data-delay="100"><i class="fas fa-check text-green-500 mr-2"></i>Python fondamental</li>
+                            <li class="flex items-center animate-slide-in" data-delay="200"><i class="fas fa-check text-green-500 mr-2"></i>Java orienté objet</li>
+                            <li class="flex items-center animate-slide-in" data-delay="300"><i class="fas fa-check text-green-500 mr-2"></i>JavaScript moderne</li>
+                            <li class="flex items-center animate-slide-in" data-delay="400"><i class="fas fa-check text-green-500 mr-2"></i>Algorithmes et structures</li>
+                        </ul>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="badge bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Présentiel</span>
+                            <span class="badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">À distance</span>
+                            <span class="badge bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Groupe</span>
+                            <span class="badge bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Individuel</span>
+                        </div>
+                    </div>
+
+                    <!-- Cours Développement Web -->
+                    <div class="course-card bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 card-hover animate-slide-up" data-delay="100">
+                        <div class="text-center mb-4">
+                            <div class="icon-container mb-3">
+                                <i class="fas fa-globe text-4xl text-green-600 animate-pulse-slow"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Développement Web</h3>
+                        </div>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center animate-slide-in" data-delay="100"><i class="fas fa-check text-green-500 mr-2"></i>HTML5 & CSS3</li>
+                            <li class="flex items-center animate-slide-in" data-delay="200"><i class="fas fa-check text-green-500 mr-2"></i>JavaScript avancé</li>
+                            <li class="flex items-center animate-slide-in" data-delay="300"><i class="fas fa-check text-green-500 mr-2"></i>Frameworks modernes</li>
+                            <li class="flex items-center animate-slide-in" data-delay="400"><i class="fas fa-check text-green-500 mr-2"></i>Responsive Design</li>
+                        </ul>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="badge bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Présentiel</span>
+                            <span class="badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">À distance</span>
+                            <span class="badge bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Groupe</span>
+                            <span class="badge bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Individuel</span>
+                        </div>
+                    </div>
+
+                    <!-- Cours Intelligence Artificielle -->
+                    <div class="course-card bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 card-hover animate-slide-up" data-delay="200">
+                        <div class="text-center mb-4">
+                            <div class="icon-container mb-3">
+                                <i class="fas fa-brain text-4xl text-purple-600 animate-glow"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Intelligence Artificielle</h3>
+                        </div>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center animate-slide-in" data-delay="100"><i class="fas fa-check text-green-500 mr-2"></i>ChatGPT & Prompting</li>
+                            <li class="flex items-center animate-slide-in" data-delay="200"><i class="fas fa-check text-green-500 mr-2"></i>Midjourney & DALL-E</li>
+                            <li class="flex items-center animate-slide-in" data-delay="300"><i class="fas fa-check text-green-500 mr-2"></i>Outils IA productivité</li>
+                            <li class="flex items-center animate-slide-in" data-delay="400"><i class="fas fa-check text-green-500 mr-2"></i>Machine Learning basics</li>
+                        </ul>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="badge bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Présentiel</span>
+                            <span class="badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">À distance</span>
+                            <span class="badge bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Groupe</span>
+                            <span class="badge bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Individuel</span>
+                        </div>
+                    </div>
+
+                    <!-- Cours Maintenance Informatique -->
+                    <div class="course-card bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 card-hover animate-slide-up" data-delay="300">
+                        <div class="text-center mb-4">
+                            <div class="icon-container mb-3">
+                                <i class="fas fa-tools text-4xl text-orange-600 animate-rotate"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Maintenance Informatique</h3>
+                        </div>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center animate-slide-in" data-delay="100"><i class="fas fa-check text-green-500 mr-2"></i>Diagnostic matériel</li>
+                            <li class="flex items-center animate-slide-in" data-delay="200"><i class="fas fa-check text-green-500 mr-2"></i>Réparation PC/Laptop</li>
+                            <li class="flex items-center animate-slide-in" data-delay="300"><i class="fas fa-check text-green-500 mr-2"></i>Installation systèmes</li>
+                            <li class="flex items-center animate-slide-in" data-delay="400"><i class="fas fa-check text-green-500 mr-2"></i>Optimisation performance</li>
+                        </ul>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="badge bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Présentiel</span>
+                            <span class="badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">À distance</span>
+                            <span class="badge bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Groupe</span>
+                            <span class="badge bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Individuel</span>
+                        </div>
+                    </div>
+
+                    <!-- Cours Réseaux -->
+                    <div class="course-card bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl p-6 card-hover animate-slide-up" data-delay="400">
+                        <div class="text-center mb-4">
+                            <div class="icon-container mb-3">
+                                <i class="fas fa-network-wired text-4xl text-indigo-600 animate-pulse-slow"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Réseaux Informatiques</h3>
+                        </div>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center animate-slide-in" data-delay="100"><i class="fas fa-check text-green-500 mr-2"></i>Configuration routeurs</li>
+                            <li class="flex items-center animate-slide-in" data-delay="200"><i class="fas fa-check text-green-500 mr-2"></i>Administration réseaux</li>
+                            <li class="flex items-center animate-slide-in" data-delay="300"><i class="fas fa-check text-green-500 mr-2"></i>Protocoles TCP/IP</li>
+                            <li class="flex items-center animate-slide-in" data-delay="400"><i class="fas fa-check text-green-500 mr-2"></i>Dépannage réseau</li>
+                        </ul>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="badge bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Présentiel</span>
+                            <span class="badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">À distance</span>
+                            <span class="badge bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Groupe</span>
+                            <span class="badge bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Individuel</span>
+                        </div>
+                    </div>
+
+                    <!-- Cours Sécurité Informatique -->
+                    <div class="course-card bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-6 card-hover animate-slide-up" data-delay="500">
+                        <div class="text-center mb-4">
+                            <div class="icon-container mb-3">
+                                <i class="fas fa-shield-alt text-4xl text-red-600 animate-shield"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Sécurité Informatique</h3>
+                        </div>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center animate-slide-in" data-delay="100"><i class="fas fa-check text-green-500 mr-2"></i>Cybersécurité basics</li>
+                            <li class="flex items-center animate-slide-in" data-delay="200"><i class="fas fa-check text-green-500 mr-2"></i>Protection données</li>
+                            <li class="flex items-center animate-slide-in" data-delay="300"><i class="fas fa-check text-green-500 mr-2"></i>Antivirus & Firewall</li>
+                            <li class="flex items-center animate-slide-in" data-delay="400"><i class="fas fa-check text-green-500 mr-2"></i>Bonnes pratiques</li>
+                        </ul>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="badge bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Présentiel</span>
+                            <span class="badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">À distance</span>
+                            <span class="badge bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Groupe</span>
+                            <span class="badge bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Individuel</span>
+                        </div>
+                    </div>
+
+                    <!-- Cours Anglais Technique -->
+                    <div class="course-card bg-gradient-to-br from-teal-50 to-teal-100 rounded-xl p-6 card-hover animate-slide-up" data-delay="600">
+                        <div class="text-center mb-4">
+                            <div class="icon-container mb-3">
+                                <i class="fas fa-language text-4xl text-teal-600 animate-bounce-slow"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Anglais Technique</h3>
+                        </div>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center animate-slide-in" data-delay="100"><i class="fas fa-check text-green-500 mr-2"></i>Vocabulaire IT</li>
+                            <li class="flex items-center animate-slide-in" data-delay="200"><i class="fas fa-check text-green-500 mr-2"></i>Présentations tech</li>
+                            <li class="flex items-center animate-slide-in" data-delay="300"><i class="fas fa-check text-green-500 mr-2"></i>Documentation</li>
+                            <li class="flex items-center animate-slide-in" data-delay="400"><i class="fas fa-check text-green-500 mr-2"></i>Communication pro</li>
+                        </ul>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="badge bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Présentiel</span>
+                            <span class="badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">À distance</span>
+                            <span class="badge bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Groupe</span>
+                            <span class="badge bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Individuel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire de Devis -->
+            <div class="mt-16 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-xl p-8 shadow-lg">
+                <div class="text-center mb-8">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-calculator text-blue-600 mr-3"></i>
+                        Demander un Devis Personnalisé
+                    </h3>
+                    <p class="text-gray-600">Obtenez un devis gratuit adapté à vos besoins de formation</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Formulaire de Devis -->
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <form id="devis-form" class="space-y-4">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Nom complet *</label>
+                                    <input type="text" name="nom" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" required placeholder="Votre nom...">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Email *</label>
+                                    <input type="email" name="email" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" required placeholder="votre@email.com">
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Téléphone</label>
+                                    <input type="tel" name="telephone" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" placeholder="+212 6XX XXX XXX">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Ville</label>
+                                    <input type="text" name="ville" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" placeholder="Votre ville...">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Matière souhaitée *</label>
+                                <select name="matiere" id="matiere-select" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" required>
+                                    <option value="">Sélectionnez une matière...</option>
+                                    <option value="programmation">Programmation (Python, Java, JavaScript)</option>
+                                    <option value="web">Développement Web (HTML, CSS, JS)</option>
+                                    <option value="ia">Intelligence Artificielle (ChatGPT, IA Tools)</option>
+                                    <option value="maintenance">Maintenance Informatique</option>
+                                    <option value="reseaux">Réseaux Informatiques</option>
+                                    <option value="securite">Sécurité Informatique</option>
+                                    <option value="anglais">Anglais Technique IT</option>
+                                    <option value="pack-complet">Pack Complet (Toutes matières)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Type de formation *</label>
+                                <select name="type_formation" id="type-select" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" required>
+                                    <option value="">Choisissez le type...</option>
+                                    <option value="presentiel-individuel">Présentiel - Cours Individuel (1-à-1)</option>
+                                    <option value="presentiel-groupe">Présentiel - Cours en Groupe (3-8 personnes)</option>
+                                    <option value="distance-individuel">À Distance - Cours Individuel (1-à-1)</option>
+                                    <option value="distance-groupe">À Distance - Cours en Groupe (3-8 personnes)</option>
+                                    <option value="mixte-individuel">Mixte (Présentiel + Distance) - Individuel</option>
+                                    <option value="mixte-groupe">Mixte (Présentiel + Distance) - Groupe</option>
+                                    <option value="intensif-weekend">Formation Intensive Weekend</option>
+                                    <option value="stage-vacances">Stage Vacances (1-2 semaines)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Durée souhaitée</label>
+                                    <select name="duree" id="duree-select" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                                        <option value="10">10 heures (Initiation)</option>
+                                        <option value="20" selected>20 heures (Standard)</option>
+                                        <option value="30">30 heures (Approfondi)</option>
+                                        <option value="40">40 heures (Expert)</option>
+                                        <option value="60">60 heures (Maîtrise complète)</option>
+                                        <option value="custom">Durée personnalisée</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Niveau actuel</label>
+                                    <select name="niveau" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                                        <option value="debutant">Débutant complet</option>
+                                        <option value="initie">Initié (quelques bases)</option>
+                                        <option value="intermediaire">Intermédiaire</option>
+                                        <option value="avance">Avancé (perfectionnement)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Objectifs spécifiques</label>
+                                <textarea name="objectifs" rows="3" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" placeholder="Décrivez vos objectifs et besoins spécifiques..."></textarea>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <button type="submit" class="morph-button flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 flex items-center justify-center">
+                                    <i class="fas fa-paper-plane mr-2"></i>
+                                    Demander le Devis
+                                </button>
+                                <button type="button" onclick="sendDevisWhatsApp()" class="morph-button bg-green-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-600 transition duration-300 flex items-center justify-center">
+                                    <i class="fab fa-whatsapp mr-2"></i>
+                                    WhatsApp
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Informations Formation -->
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                            Informations Formation
+                        </h4>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-4">
+                                <h5 class="font-semibold text-blue-800 mb-2">
+                                    <i class="fas fa-star text-yellow-500 mr-2"></i>
+                                    Formation Premium
+                                </h5>
+                                <p class="text-blue-700 text-sm">
+                                    Formations personnalisées avec suivi individuel et accompagnement professionnel
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Avantages -->
+                        <div class="mt-6 border-t pt-6">
+                            <h5 class="font-semibold text-gray-800 mb-3">Inclus dans nos formations</h5>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Support de cours personnalisé</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Exercices pratiques</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Suivi personnalisé</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Attestation de participation</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Support post-formation (1 mois)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Contact Direct -->
+                        <div class="mt-6 border-t pt-6">
+                            <h5 class="font-semibold text-gray-800 mb-3">Tarifs Personnalisés</h5>
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                <p class="text-yellow-800 text-sm text-center">
+                                    <i class="fas fa-phone text-yellow-600 mr-2"></i>
+                                    Contactez-moi pour un devis personnalisé selon vos besoins
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avantages par type de formation -->
+            <div class="mt-16 bg-gray-50 rounded-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-8">Choisissez le Format qui Vous Convient</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-chalkboard-teacher text-blue-600 mr-2"></i>
+                            Formation Présentielle
+                        </h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start"><i class="fas fa-plus text-green-500 mr-2 mt-1"></i>Interaction directe avec le professeur</li>
+                            <li class="flex items-start"><i class="fas fa-plus text-green-500 mr-2 mt-1"></i>Accès aux équipements professionnels</li>
+                            <li class="flex items-start"><i class="fas fa-plus text-green-500 mr-2 mt-1"></i>Networking avec d'autres étudiants</li>
+                            <li class="flex items-start"><i class="fas fa-plus text-green-500 mr-2 mt-1"></i>Environnement d'apprentissage structuré</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-video text-green-600 mr-2"></i>
+                            Formation À Distance
+                        </h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start"><i class="fas fa-plus text-green-500 mr-2 mt-1"></i>Flexibilité des horaires</li>
+                            <li class="flex items-start"><i class="fas fa-plus text-green-500 mr-2 mt-1"></i>Économie de temps de transport</li>
+                            <li class="flex items-start"><i class="fas fa-plus text-green-500 mr-2 mt-1"></i>Accès depuis n'importe où</li>
+                            <li class="flex items-start"><i class="fas fa-plus text-green-500 mr-2 mt-1"></i>Enregistrement des sessions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Me Contacter</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Informations de contact</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-blue-600 mr-4 text-xl"></i>
+                            <span class="text-gray-600">cherkaoui.imaad@gmail.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-blue-600 mr-4 text-xl"></i>
+                            <span class="text-gray-600">+212 6XX XXX XXX</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-whatsapp text-green-500 mr-4 text-xl"></i>
+                            <button onclick="openWhatsApp()" class="text-green-600 hover:text-green-700 font-medium">
+                                Contacter via WhatsApp
+                            </button>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-blue-600 mr-4 text-xl"></i>
+                            <span class="text-gray-600">Maroc</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-blue-600 mr-4 text-xl"></i>
+                            <span class="text-gray-600">Lun - Ven: 9h00 - 17h00</span>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-4">Suivez-moi</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Envoyez-moi un message</h3>
+                    <form id="contact-form" class="space-y-4">
+                        <div class="animate-slide-in" data-delay="100">
+                            <label class="block text-gray-700 font-medium mb-2">Nom complet</label>
+                            <input type="text" name="from_name" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" required placeholder="Votre nom complet...">
+                        </div>
+                        <div class="animate-slide-in" data-delay="200">
+                            <label class="block text-gray-700 font-medium mb-2">Email</label>
+                            <input type="email" name="from_email" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" required placeholder="votre.email@exemple.com">
+                        </div>
+                        <div class="animate-slide-in" data-delay="300">
+                            <label class="block text-gray-700 font-medium mb-2">Sujet</label>
+                            <select name="subject" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                                <option>Cours d'informatique</option>
+                                <option>Cours d'anglais</option>
+                                <option>Intelligence Artificielle</option>
+                                <option>Maintenance informatique</option>
+                                <option>Réseaux informatiques</option>
+                                <option>Sécurité informatique</option>
+                                <option>Consultation</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+                        <div class="animate-slide-in" data-delay="400">
+                            <label class="block text-gray-700 font-medium mb-2">Type de formation souhaité</label>
+                            <select name="formation_type" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                                <option>Présentiel</option>
+                                <option>À distance (en ligne)</option>
+                                <option>Formation en groupe (3-8 personnes)</option>
+                                <option>Formation individuelle (1-à-1)</option>
+                                <option>Mixte (présentiel + à distance)</option>
+                            </select>
+                        </div>
+                        <div class="animate-slide-in" data-delay="500">
+                            <label class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea rows="4" name="message" class="morph-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" required placeholder="Décrivez vos besoins et objectifs..."></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 animate-slide-in" data-delay="600">
+                            <button type="submit" class="morph-button bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 flex items-center justify-center">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Envoyer Email
+                            </button>
+                            <button type="button" onclick="sendViaWhatsApp()" class="morph-button bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition duration-300 flex items-center justify-center">
+                                <i class="fab fa-whatsapp mr-2"></i>
+                                WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="openWhatsApp()" class="bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p>&copy; 2024 Prof. Cherkaoui. Tous droits réservés.</p>
+            <p class="mt-2 text-gray-400">Professeur passionné en Informatique & Communication Anglais</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle with animation
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuBtn = this;
+            
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.classList.toggle('active');
+        });
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.nav-container');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Add smooth scrolling to all navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Typing animation
+        const typingText = document.getElementById('typing-text');
+        const text = 'Professeur en Informatique & Communication Anglais';
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                typingText.textContent = text.slice(0, index + 1);
+                index++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+
+        // Start typing animation when page loads
+        window.addEventListener('load', function() {
+            typingText.textContent = '';
+            setTimeout(typeWriter, 1000);
+        });
+
+        // Animate skill bars when they come into view
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.getAttribute('data-width');
+                        entry.target.style.width = width + '%';
+                    }
+                });
+            });
+
+            skillBars.forEach(bar => {
+                observer.observe(bar);
+            });
+        }
+
+        // Initialize skill bar animation
+        animateSkillBars();
+
+        // WhatsApp Business API Integration
+        function openWhatsApp() {
+            const phoneNumber = "212600000000"; // Remplacez par le vrai numéro
+            const message = encodeURIComponent("Bonjour Prof. Cherkaoui, je souhaiterais avoir des informations sur vos cours.");
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // WhatsApp Business API - Send message function
+        function sendWhatsAppMessage(recipientNumber, message) {
+            // Configuration pour WhatsApp Business API
+            const businessPhoneNumberId = "YOUR_PHONE_NUMBER_ID"; // À remplacer
+            const accessToken = "YOUR_ACCESS_TOKEN"; // À remplacer
+            
+            const apiUrl = `https://graph.facebook.com/v18.0/${businessPhoneNumberId}/messages`;
+            
+            const messageData = {
+                messaging_product: "whatsapp",
+                to: recipientNumber,
+                type: "text",
+                text: {
+                    body: message
+                }
+            };
+
+            // Note: Cette fonction nécessite un serveur backend pour la sécurité
+            // Les tokens d'accès ne doivent jamais être exposés côté client
+            console.log("Message WhatsApp préparé:", messageData);
+            console.log("⚠️ Implémentation serveur requise pour l'envoi automatique");
+        }
+
+        // WhatsApp template message function
+        function sendTemplateMessage(recipientNumber, templateName, languageCode = "fr") {
+            const messageData = {
+                messaging_product: "whatsapp",
+                to: recipientNumber,
+                type: "template",
+                template: {
+                    name: templateName,
+                    language: {
+                        code: languageCode
+                    }
+                }
+            };
+            
+            console.log("Template WhatsApp préparé:", messageData);
+            console.log("⚠️ Implémentation serveur requise pour l'envoi de templates");
+        }
+
+        // Send form data via WhatsApp
+        function sendViaWhatsApp() {
+            const form = document.getElementById('contact-form');
+            const formData = new FormData(form);
+            const name = form.querySelector('input[name="from_name"]').value;
+            const email = form.querySelector('input[name="from_email"]').value;
+            const subject = form.querySelector('select[name="subject"]').value;
+            const formationType = form.querySelector('select[name="formation_type"]').value;
+            const message = form.querySelector('textarea[name="message"]').value;
+            
+            if (!name || !email || !message) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            
+            const whatsappMessage = `*Nouveau message de contact*\n\n` +
+                                  `*Nom:* ${name}\n` +
+                                  `*Email:* ${email}\n` +
+                                  `*Sujet:* ${subject}\n` +
+                                  `*Type de formation:* ${formationType}\n` +
+                                  `*Message:*\n${message}`;
+            
+            const phoneNumber = "212600000000"; // Remplacez par le vrai numéro
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+
+
+        // Gestion du formulaire de devis
+        document.addEventListener('DOMContentLoaded', function() {
+            const devisForm = document.getElementById('devis-form');
+            if (devisForm) {
+                devisForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const data = Object.fromEntries(formData);
+                    
+                    // Validation
+                    if (!data.nom || !data.email || !data.matiere || !data.type_formation) {
+                        alert('Veuillez remplir tous les champs obligatoires (*)');
+                        return;
+                    }
+                    
+                    // Devis personnalisé sur demande
+                    const estimatedPrice = 'Devis personnalisé sur demande';
+                    
+                    // Préparer le message de devis
+                    const devisMessage = `*🎓 DEMANDE DE DEVIS FORMATION*\n\n` +
+                                       `*👤 Informations personnelles:*\n` +
+                                       `• Nom: ${data.nom}\n` +
+                                       `• Email: ${data.email}\n` +
+                                       `• Téléphone: ${data.telephone || 'Non renseigné'}\n` +
+                                       `• Ville: ${data.ville || 'Non renseignée'}\n\n` +
+                                       `*📚 Formation souhaitée:*\n` +
+                                       `• Matière: ${document.querySelector(`option[value="${data.matiere}"]`).textContent}\n` +
+                                       `• Type: ${document.querySelector(`option[value="${data.type_formation}"]`).textContent}\n` +
+                                       `• Durée: ${data.duree} heures\n` +
+                                       `• Niveau: ${document.querySelector(`select[name="niveau"] option[value="${data.niveau}"]`).textContent}\n\n` +
+                                       `*💰 ${estimatedPrice}*\n\n` +
+                                       `*🎯 Objectifs:*\n${data.objectifs || 'Non spécifiés'}\n\n` +
+                                       `*📅 Demande envoyée le:* ${new Date().toLocaleDateString('fr-FR')}`;
+                    
+                    // Envoyer par email (EmailJS)
+                    const templateParams = {
+                        from_name: data.nom,
+                        from_email: data.email,
+                        subject: `Demande de devis - ${document.querySelector(`option[value="${data.matiere}"]`).textContent}`,
+                        message: devisMessage.replace(/\*/g, '').replace(/•/g, '-'),
+                        to_email: 'cherkaoui.imaad@gmail.com',
+                        pricing_note: 'Devis personnalisé sur demande'
+                    };
+                    
+                    const button = this.querySelector('button[type="submit"]');
+                    const originalText = button.textContent;
+                    button.textContent = 'Envoi en cours...';
+                    button.disabled = true;
+                    
+                    // Simuler l'envoi (remplacez par votre configuration EmailJS)
+                    setTimeout(() => {
+                        button.textContent = 'Devis envoyé !';
+                        button.classList.add('bg-green-600');
+                        button.classList.remove('bg-blue-600');
+                        
+                        showNotification('Demande de devis envoyée avec succès !', 'success');
+                        
+                        setTimeout(() => {
+                            this.reset();
+                            // Reset form completed
+                            button.textContent = originalText;
+                            button.classList.remove('bg-green-600');
+                            button.classList.add('bg-blue-600');
+                            button.disabled = false;
+                        }, 2000);
+                    }, 1500);
+                });
+            }
+        });
+
+        // Fonction pour envoyer le devis via WhatsApp
+        function sendDevisWhatsApp() {
+            const form = document.getElementById('devis-form');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            // Validation
+            if (!data.nom || !data.email || !data.matiere || !data.type_formation) {
+                alert('Veuillez remplir tous les champs obligatoires (*) avant d\'envoyer via WhatsApp');
+                return;
+            }
+            
+            // Devis personnalisé
+            const estimatedPrice = 'Devis personnalisé sur demande';
+            
+            const whatsappMessage = `🎓 *DEMANDE DE DEVIS FORMATION*\n\n` +
+                                  `👤 *Informations:*\n` +
+                                  `• Nom: ${data.nom}\n` +
+                                  `• Email: ${data.email}\n` +
+                                  `• Téléphone: ${data.telephone || 'Non renseigné'}\n` +
+                                  `• Ville: ${data.ville || 'Non renseignée'}\n\n` +
+                                  `📚 *Formation:*\n` +
+                                  `• Matière: ${document.querySelector(`option[value="${data.matiere}"]`).textContent}\n` +
+                                  `• Type: ${document.querySelector(`option[value="${data.type_formation}"]`).textContent}\n` +
+                                  `• Durée: ${data.duree} heures\n` +
+                                  `• Niveau: ${document.querySelector(`select[name="niveau"] option[value="${data.niveau}"]`).textContent}\n\n` +
+                                  `💰 *${estimatedPrice}*\n\n` +
+                                  `🎯 *Objectifs:*\n${data.objectifs || 'Non spécifiés'}`;
+            
+            const phoneNumber = "212600000000"; // Remplacez par le vrai numéro
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        // EmailJS Configuration
+        (function(){
+            emailjs.init("YOUR_PUBLIC_KEY"); // Remplacez par votre clé publique EmailJS
+        })();
+
+        // Contact form handling with EmailJS
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            
+            // Show loading state
+            button.textContent = 'Envoi en cours...';
+            button.disabled = true;
+            
+            // Configuration EmailJS - Remplacez ces valeurs par les vôtres
+            const serviceID = 'YOUR_SERVICE_ID';
+            const templateID = 'YOUR_TEMPLATE_ID';
+            
+            // Préparer les données du formulaire
+            const templateParams = {
+                from_name: this.from_name.value,
+                from_email: this.from_email.value,
+                subject: this.subject.value,
+                formation_type: this.formation_type.value,
+                message: this.message.value,
+                to_email: 'cherkaoui.imaad@gmail.com'
+            };
+            
+            // Envoyer l'email via EmailJS
+            emailjs.send(serviceID, templateID, templateParams)
+                .then(function(response) {
+                    console.log('Email envoyé avec succès!', response.status, response.text);
+                    
+                    // Show success message
+                    button.textContent = 'Message envoyé !';
+                    button.classList.add('bg-green-600');
+                    button.classList.remove('bg-blue-600');
+                    
+                    // Show success notification
+                    showNotification('Message envoyé avec succès !', 'success');
+                    
+                    // Reset form
+                    setTimeout(() => {
+                        document.getElementById('contact-form').reset();
+                        button.textContent = originalText;
+                        button.classList.remove('bg-green-600');
+                        button.classList.add('bg-blue-600');
+                        button.disabled = false;
+                    }, 2000);
+                    
+                }, function(error) {
+                    console.log('Erreur lors de l\'envoi:', error);
+                    
+                    // Show error message
+                    button.textContent = 'Erreur d\'envoi';
+                    button.classList.add('bg-red-600');
+                    button.classList.remove('bg-blue-600');
+                    
+                    // Show error notification
+                    showNotification('Erreur lors de l\'envoi. Veuillez réessayer.', 'error');
+                    
+                    // Reset button
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                        button.classList.remove('bg-red-600');
+                        button.classList.add('bg-blue-600');
+                        button.disabled = false;
+                    }, 3000);
+                });
+        });
+
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg text-white max-w-sm ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Add active navigation highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Animation d'apparition au scroll
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const element = entry.target;
+                        const delay = element.getAttribute('data-delay') || 0;
+                        
+                        setTimeout(() => {
+                            element.style.animationDelay = delay + 'ms';
+                            element.classList.add('animate-slide-up');
+                        }, delay);
+                        
+                        observer.unobserve(element);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observer tous les éléments avec data-delay
+            document.querySelectorAll('[data-delay]').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Animation des éléments de formulaire
+        function initFormAnimations() {
+            const formElements = document.querySelectorAll('.animate-slide-in');
+            
+            formElements.forEach((element, index) => {
+                const delay = element.getAttribute('data-delay') || (index * 100);
+                element.style.animationDelay = delay + 'ms';
+                element.classList.add('animate-slide-in');
+            });
+        }
+
+        // Effet de particules flottantes
+        function createFloatingParticles() {
+            const hero = document.querySelector('#accueil');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 6 + 2}px;
+                    height: ${Math.random() * 6 + 2}px;
+                    background: rgba(255, 255, 255, ${Math.random() * 0.5 + 0.2});
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation: float ${Math.random() * 10 + 10}s linear infinite;
+                    pointer-events: none;
+                `;
+                hero.appendChild(particle);
+            }
+        }
+
+        // Animation de float pour les particules
+        const floatKeyframes = `
+            @keyframes float {
+                0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+            }
+        `;
+        
+        const style = document.createElement('style');
+        style.textContent = floatKeyframes;
+        document.head.appendChild(style);
+
+        // Effet de typing amélioré
+        function enhancedTypingEffect() {
+            const texts = [
+                'Professeur en Informatique & Communication Anglais',
+                'Expert en Intelligence Artificielle',
+                'Spécialiste Maintenance & Réseaux',
+                'Formateur en Sécurité Informatique'
+            ];
+            
+            let textIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typingElement = document.getElementById('typing-text');
+            
+            function type() {
+                const currentText = texts[textIndex];
+                
+                if (isDeleting) {
+                    typingElement.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingElement.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+                
+                let typeSpeed = isDeleting ? 50 : 100;
+                
+                if (!isDeleting && charIndex === currentText.length) {
+                    typeSpeed = 2000; // Pause à la fin
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % texts.length;
+                    typeSpeed = 500; // Pause avant le nouveau texte
+                }
+                
+                setTimeout(type, typeSpeed);
+            }
+            
+            // Démarrer l'effet après un délai
+            setTimeout(type, 1500);
+        }
+
+        // Initialisation au chargement de la page
+        window.addEventListener('load', function() {
+            initScrollAnimations();
+            initFormAnimations();
+            createFloatingParticles();
+            enhancedTypingEffect();
+            
+            // Animation d'entrée pour la navigation
+            setTimeout(() => {
+                document.querySelector('nav').style.transform = 'translateY(0)';
+                document.querySelector('nav').style.opacity = '1';
+            }, 500);
+        });
+
+        // Style initial pour la navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const nav = document.querySelector('nav');
+            nav.style.transform = 'translateY(-100%)';
+            nav.style.opacity = '0';
+            nav.style.transition = 'all 0.8s ease-out';
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9709a17c83f5cc70',t:'MTc1NTQzODUyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
